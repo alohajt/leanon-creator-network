@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeanOn Creator Network LLC — TikTok LIVE Creator Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black:   #060608;
+      --white:   #F2F0EB;
+      --pink:    #FF2D55;
+      --cyan:    #00F0D0;
+      --dim:     #141418;
+      --border:  rgba(255,255,255,0.07);
+      --muted:   #666;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ══════════════════════════════ NAV ══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      backdrop-filter: blur(24px) saturate(180%);
+      background: rgba(6, 6, 8, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px; letter-spacing: 3px;
+      color: var(--white); text-decoration: none;
+    }
+    .logo em { color: var(--pink); font-style: normal; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-apply {
+      padding: 9px 22px !important;
+      background: var(--pink) !important;
+      color: var(--white) !important;
+      border-radius: 100px;
+      transition: box-shadow .25s, transform .25s !important;
+    }
+    .nav-apply:hover {
+      box-shadow: 0 0 28px rgba(255,45,85,.5) !important;
+      transform: translateY(-1px) !important;
+    }
+
+    /* ══════════════════════════════ HERO ══════════════════════════════ */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 56px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 60% at 75% 45%, rgba(0,240,208,.07) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 65% at 15% 65%, rgba(255,45,85,.09) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 85% 15%, rgba(255,45,85,.05) 0%, transparent 55%);
+      animation: glowPulse 10s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse { from { opacity:.7; } to { opacity:1; } }
+
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .hero-body { position: relative; z-index: 2; max-width: 880px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,45,85,.1); border: 1px solid rgba(255,45,85,.28);
+      padding: 8px 18px; border-radius: 100px;
+      font-size: 12px; color: var(--pink); letter-spacing: .8px; text-transform: uppercase;
+      margin-bottom: 30px;
+      animation: fadeUp .7s ease both;
+    }
+    .hero-tag span {
+      width: 6px; height: 6px; background: var(--pink); border-radius: 50%;
+      animation: dot 1.6s ease-in-out infinite;
+    }
+    @keyframes dot { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(76px, 10.5vw, 148px);
+      line-height: .92; letter-spacing: 2px;
+      margin-bottom: 28px;
+      animation: fadeUp .7s .1s ease both;
+    }
+    h1 .pk  { color: var(--pink); }
+    h1 .cy  { color: var(--cyan); }
+
+    .hero-sub {
+      font-size: 18px; line-height: 1.75; font-weight: 300;
+      color: rgba(242,240,235,.65); max-width: 560px;
+      margin-bottom: 44px;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-ctas {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+    .btn-solid {
+      background: var(--pink); color: var(--white);
+      padding: 15px 34px; border-radius: 100px;
+      font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: all .3s;
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(255,45,85,.5); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      padding: 15px 34px; border-radius: 100px;
+      font-size: 15px; font-weight: 500; text-decoration: none;
+      border: 1px solid rgba(255,255,255,.18);
+      transition: all .3s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.04); }
+
+    /* floating stat cards */
+    .hero-stats {
+      position: absolute; right: 56px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 16px;
+      animation: slideIn .9s .5s ease both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-50%) translateX(30px); }
+      to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+    }
+    .stat-card {
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px; padding: 20px 26px; min-width: 190px;
+    }
+    .stat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 46px; line-height: 1; color: var(--cyan);
+    }
+    .stat-n.pk { color: var(--pink); }
+    .stat-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 4px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════ SECTIONS ══════════════════════════════ */
+    section { padding: 96px 56px; }
+    .lbl {
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px;
+      color: var(--cyan); margin-bottom: 14px;
+    }
+    .ttl {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(50px, 6.5vw, 86px); line-height: .96; letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+    .dsc {
+      font-size: 16px; color: rgba(242,240,235,.55); line-height: 1.75; font-weight: 300;
+      max-width: 540px;
+    }
+    .bar {
+      width: 52px; height: 3px; border-radius: 100px;
+      background: linear-gradient(90deg, var(--pink), var(--cyan));
+      margin: 20px 0;
+    }
+
+    /* ══════════════════════════════ ABOUT ══════════════════════════════ */
+    #about {
+      background: var(--dim);
+      position: relative; overflow: hidden;
+    }
+    #about::before {
+      content: '';
+      position: absolute; top: -180px; right: -180px;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(0,240,208,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .pills { display: flex; flex-direction: column; gap: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: rgba(0,240,208,.07); border: 1px solid rgba(0,240,208,.18);
+      border-radius: 14px; padding: 14px 20px;
+      font-size: 14px; color: rgba(242,240,235,.85);
+      transition: border-color .3s, background .3s;
+    }
+    .pill:hover { background: rgba(0,240,208,.12); border-color: rgba(0,240,208,.35); }
+    .pill-ico { font-size: 20px; flex-shrink: 0; }
+
+    /* ══════════════════════════════ CREATORS ══════════════════════════════ */
+    #creators { position: relative; }
+    .creators-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 52px; gap: 32px;
+    }
+    .creators-note {
+      max-width: 300px; font-size: 14px; color: rgba(242,240,235,.4);
+      line-height: 1.7; flex-shrink: 0;
+    }
+    .grid-8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .svc {
+      background: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px 26px;
+      transition: transform .4s cubic-bezier(.23,1,.32,1), border-color .4s, box-shadow .4s;
+      position: relative; overflow: hidden;
+    }
+    .svc::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(140deg, rgba(255,45,85,.06) 0%, transparent 55%);
+      opacity: 0; transition: opacity .4s;
+    }
+    .svc:hover { transform: translateY(-5px); border-color: rgba(255,45,85,.25); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .svc:hover::before { opacity: 1; }
+    .svc:nth-child(even)::before {
+      background: linear-gradient(140deg, rgba(0,240,208,.06) 0%, transparent 55%);
+    }
+    .svc:nth-child(even):hover { border-color: rgba(0,240,208,.25); }
+
+    .svc-ico {
+      width: 50px; height: 50px; border-radius: 13px;
+      background: rgba(255,45,85,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 18px;
+    }
+    .svc:nth-child(even) .svc-ico { background: rgba(0,240,208,.1); }
+    .svc-name {
+      font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+      line-height: 1.3; margin-bottom: 10px;
+    }
+    .svc-dsc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* ══════════════════════════════ APPLY ══════════════════════════════ */
+    #apply { background: var(--dim); position: relative; overflow: hidden; }
+    #apply::after {
+      content: '';
+      position: absolute; bottom: -220px; left: -100px;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(255,45,85,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .apply-wrap { max-width: 660px; margin: 0 auto; position: relative; z-index: 1; }
+    .apply-wrap .lbl, .apply-wrap .ttl, .apply-wrap .dsc { text-align: center; }
+    .apply-wrap .dsc { margin: 0 auto 44px; }
+    .apply-wrap .bar { margin: 20px auto; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 7px; }
+    .fg.full { grid-column: 1 / -1; }
+    label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 500; }
+    input, select, textarea {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 13px 16px;
+      font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--white);
+      outline: none; transition: border-color .3s, background .3s, box-shadow .3s;
+      -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.18); }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255,45,85,.5);
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 0 0 3px rgba(255,45,85,.1);
+    }
+    select option { background: #1a1a1a; color: var(--white); }
+    textarea { resize: vertical; min-height: 110px; }
+
+    .btn-submit {
+      width: 100%; padding: 17px;
+      background: var(--pink); color: var(--white);
+      border: none; border-radius: 12px;
+      font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+      letter-spacing: .5px; cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      margin-top: 6px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,45,85,.4); }
+
+    /* ══════════════════════════════ CONTACT ══════════════════════════════ */
+    #contact { text-align: center; }
+    .contact-wrap { max-width: 680px; margin: 0 auto; }
+    .contact-wrap .lbl, .contact-wrap .ttl, .contact-wrap .dsc { text-align: center; }
+    .contact-wrap .dsc { margin: 0 auto; }
+    .contact-wrap .bar { margin: 20px auto; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 14px; margin-top: 44px;
+    }
+    .ctc {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--dim); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 22px;
+      text-decoration: none; color: var(--white);
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      text-align: left;
+    }
+    .ctc:hover { transform: translateY(-3px); border-color: rgba(255,45,85,.28); box-shadow: 0 14px 32px rgba(0,0,0,.35); }
+    .ctc-ico {
+      width: 46px; height: 46px; border-radius: 11px;
+      background: rgba(255,45,85,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .ctc:nth-child(2) .ctc-ico { background: rgba(131,58,180,.2); }
+    .ctc:nth-child(3) .ctc-ico { background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.1); }
+    .ctc:nth-child(4) .ctc-ico { background: rgba(88,101,242,.2); }
+    .ctc-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .ctc-val { font-size: 14px; font-weight: 500; margin-top: 3px; }
+
+    /* ══════════════════════════════ FOOTER ══════════════════════════════ */
+    footer {
+      padding: 36px 56px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .f-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px; letter-spacing: 2.5px;
+    }
+    .f-logo em { color: var(--pink); font-style: normal; }
+    .f-copy { font-size: 12px; color: var(--muted); }
+
+    /* ══════════════════════════════ RESPONSIVE ══════════════════════════════ */
+    @media (max-width: 1100px) {
+      .grid-8 { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { display: none; }
+    }
+    @media (max-width: 760px) {
+      nav { padding: 16px 22px; }
+      .nav-links { display: none; }
+      section, #home { padding: 70px 22px; }
+      #home { padding-top: 100px; }
+      .about-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .creators-head { flex-direction: column; align-items: flex-start; }
+      .grid-8 { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 28px 22px; }
+    }
+    @media (max-width: 480px) {
+      .grid-8 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#home" class="logo">LEAN<em>ON</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#creators">For Creators</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#apply" class="nav-apply">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-body">
+    <div class="hero-tag"><span></span>U.S.-Based TikTok LIVE Creator Network</div>
+    <h1>LEAN<span class="pk">ON</span><br>CREATOR<br><span class="cy">NETWORK</span></h1>
+    <p class="hero-sub">We help TikTok LIVE creators grow through livestream training, content strategy, schedule management, and monetization support.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn-solid">Apply to Join</a>
+      <a href="#creators" class="btn-ghost">See What We Offer</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-n">US</div>
+      <div class="stat-l">Based &amp; Operated</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n pk">LIVE</div>
+      <div class="stat-l">Specialists</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n">24/7</div>
+      <div class="stat-l">Community Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-wrap">
+    <div>
+      <div class="lbl">Who We Are</div>
+      <h2 class="ttl">BUILT FOR<br>LIVE CREATORS</h2>
+      <div class="bar"></div>
+      <p class="dsc">LeanOn Creator Network LLC is a U.S.-based TikTok LIVE Creator Network helping creators grow through livestream training, content strategy, schedule management, and monetization support.</p>
+    </div>
+    <div class="pills">
+      <div class="pill"><span class="pill-ico">📍</span> U.S.-Based &amp; Operated</div>
+      <div class="pill"><span class="pill-ico">🎥</span> TikTok LIVE Specialists</div>
+      <div class="pill"><span class="pill-ico">📈</span> Growth-Focused Strategy</div>
+      <div class="pill"><span class="pill-ico">💰</span> Monetization Support</div>
+      <div class="pill"><span class="pill-ico">🤝</span> Community-Driven Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOR CREATORS ═══ -->
+<section id="creators">
+  <div class="creators-head">
+    <div>
+      <div class="lbl">For Creators</div>
+      <h2 class="ttl">WHAT WE<br>OFFER YOU</h2>
+    </div>
+    <p class="creators-note">Everything you need to level up your TikTok LIVE presence — from day-one onboarding to advanced monetization.</p>
+  </div>
+
+  <div class="grid-8">
+    <div class="svc">
+      <div class="svc-ico">🚀</div>
+      <div class="svc-name">LIVE Onboarding Support</div>
+      <div class="svc-dsc">Get up and running fast with step-by-step guidance tailored for new TikTok LIVE creators.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">📅</div>
+      <div class="svc-name">Stream Planning</div>
+      <div class="svc-dsc">Strategic scheduling and session planning to maximize your audience reach and engagement.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">🎯</div>
+      <div class="svc-name">Content Coaching</div>
+      <div class="svc-dsc">Personalized coaching to help you find your niche, sharpen your delivery, and grow faster.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">📊</div>
+      <div class="svc-name">Performance Review</div>
+      <div class="svc-dsc">Data-driven feedback on your streams to identify what's working and optimize your results.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">💬</div>
+      <div class="svc-name">Community Support</div>
+      <div class="svc-dsc">A network of fellow creators and managers always ready to collaborate and grow together.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">⚔️</div>
+      <div class="svc-name">Event / PK Strategy</div>
+      <div class="svc-dsc">Expert guidance on TikTok events, PK battles, and live competitions to dominate your niche.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">💸</div>
+      <div class="svc-name">Monetization Guidance</div>
+      <div class="svc-dsc">Unlock your earning potential with proven strategies for gifts, brand deals, and platform bonuses.</div>
+    </div>
+    <div class="svc">
+      <div class="svc-ico">✅</div>
+      <div class="svc-name">Compliance Support</div>
+      <div class="svc-dsc">Stay safe with guidance on TikTok's community guidelines and platform policies.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPLY ═══ -->
+<section id="apply">
+  <div class="apply-wrap">
+    <div class="lbl">Join the Network</div>
+    <h2 class="ttl">APPLY NOW</h2>
+    <div class="bar"></div>
+    <p class="dsc">Ready to take your TikTok LIVE career to the next level? Fill out the form and we'll be in touch.</p>
+
+    <form class="form-grid" id="applyForm" onsubmit="submitForm(event)">
+      <div class="fg">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" placeholder="Your first name" required>
+      </div>
+      <div class="fg">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" placeholder="Your last name" required>
+      </div>
+      <div class="fg">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+      <div class="fg">
+        <label for="tiktok">TikTok Username</label>
+        <input type="text" id="tiktok" placeholder="@yourusername" required>
+      </div>
+      <div class="fg">
+        <label for="niche">Content Niche</label>
+        <select id="niche" required>
+          <option value="" disabled selected>Select your niche</option>
+          <option>Entertainment &amp; Comedy</option>
+          <option>Music &amp; Performance</option>
+          <option>Gaming</option>
+          <option>Beauty &amp; Fashion</option>
+          <option>Fitness &amp; Wellness</option>
+          <option>Food &amp; Cooking</option>
+          <option>Education &amp; Talk</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="hours">Monthly LIVE Hours</label>
+        <select id="hours" required>
+          <option value="" disabled selected>Approx. hours / month</option>
+          <option>Less than 10 hours</option>
+          <option>10 – 30 hours</option>
+          <option>30 – 60 hours</option>
+          <option>60+ hours</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label for="why">Why do you want to join LeanOn?</label>
+        <textarea id="why" placeholder="Tell us about your goals and what you're looking for..."></textarea>
+      </div>
+      <div class="fg full">
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Application →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="lbl">Get In Touch</div>
+    <h2 class="ttl">CONTACT US</h2>
+    <div class="bar"></div>
+    <p class="dsc">Have questions before applying? Reach out through any of our channels.</p>
+
+    <div class="contact-grid">
+      <a href="mailto:contact@leanoncreators.com" class="ctc">
+        <div class="ctc-ico">✉️</div>
+        <div>
+          <div class="ctc-lbl">Email</div>
+          <div class="ctc-val">contact@leanoncreators.com</div>
+        </div>
+      </a>
+      <a href="https://instagram.com/leanoncreators" target="_blank" rel="noopener" class="ctc">
+        <div class="ctc-ico">📸</div>
+        <div>
+          <div class="ctc-lbl">Instagram</div>
+          <div class="ctc-val">@leanoncreators</div>
+        </div>
+      </a>
+      <a href="https://tiktok.com/@leanoncreators" target="_blank" rel="noopener" class="ctc">
+        <div class="ctc-ico">🎵</div>
+        <div>
+          <div class="ctc-lbl">TikTok</div>
+          <div class="ctc-val">@leanoncreators</div>
+        </div>
+      </a>
+      <a href="https://discord.gg/leanon" target="_blank" rel="noopener" class="ctc">
+        <div class="ctc-ico">💬</div>
+        <div>
+          <div class="ctc-lbl">Discord</div>
+          <div class="ctc-val">Join Our Server</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="f-logo">LEAN<em>ON</em> CREATOR NETWORK LLC</div>
+  <div class="f-copy">© 2025 LeanOn Creator Network LLC. All rights reserved.</div>
+</footer>
+
+<script>
+  /* ── form submit feedback ── */
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '✓ Application Received!';
+    btn.style.background = 'var(--cyan)';
+    btn.style.color = 'var(--black)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Submit Application →';
+      btn.style.background = 'var(--pink)';
+      btn.style.color = 'var(--white)';
+      btn.disabled = false;
+      document.getElementById('applyForm').reset();
+    }, 3500);
+  }
+
+  /* ── scroll reveal ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.svc, .pill, .ctc').forEach(el => {
+    el.style.cssText += 'opacity:0; transform:translateY(18px); transition: opacity .6s ease, transform .6s ease, border-color .4s, box-shadow .4s;';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
