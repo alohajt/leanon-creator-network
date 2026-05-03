@@ -43,6 +43,7 @@ nav {
   color: var(--white); text-decoration: none;
 }
 .logo-accent { color: var(--pink); }
+.nav-right { display: flex; align-items: center; gap: 16px; }
 .nav-links { display: flex; gap: 36px; list-style: none; }
 .nav-links a {
   color: var(--muted); text-decoration: none;
@@ -359,6 +360,7 @@ textarea { resize: vertical; min-height: 110px; }
 @media (max-width: 760px) {
   nav { padding: 16px 22px; }
   .nav-links { display: none; }
+  .nav-right { gap: 0; }
   section, .hero { padding: 70px 22px; }
   .hero { padding-top: 100px; }
   .about-wrap { grid-template-columns: 1fr; gap: 36px; }
