@@ -1,8 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import { useLanguage } from '@/context/LanguageContext'
+import t from '@/lib/i18n'
 
 export default function Apply() {
+  const { lang } = useLanguage()
+  const a = t[lang].apply
+  const isZh = lang === 'zh'
   const [submitted, setSubmitted] = useState(false)
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -17,61 +22,45 @@ export default function Apply() {
   return (
     <section id="apply" className="apply-section">
       <div className="apply-wrap">
-        <div className="lbl">Join the Network</div>
-        <h2 className="ttl">APPLY NOW</h2>
+        <div className="lbl">{a.label}</div>
+        <h2 className={`ttl${isZh ? ' zh-text' : ''}`}>{a.title}</h2>
         <div className="bar" />
-        <p className="dsc">
-          Ready to take your TikTok LIVE career to the next level? Fill out the form and
-          we&apos;ll be in touch.
-        </p>
+        <p className="dsc">{a.desc}</p>
 
         <form className="form-grid" onSubmit={handleSubmit}>
           <div className="fg">
-            <label htmlFor="fname">First Name</label>
-            <input type="text" id="fname" placeholder="Your first name" required />
+            <label htmlFor="fname">{a.fname}</label>
+            <input type="text" id="fname" placeholder={a.fnamePh} required />
           </div>
           <div className="fg">
-            <label htmlFor="lname">Last Name</label>
-            <input type="text" id="lname" placeholder="Your last name" required />
+            <label htmlFor="lname">{a.lname}</label>
+            <input type="text" id="lname" placeholder={a.lnamePh} required />
           </div>
           <div className="fg">
-            <label htmlFor="email">Email Address</label>
-            <input type="email" id="email" placeholder="you@example.com" required />
+            <label htmlFor="email">{a.email}</label>
+            <input type="email" id="email" placeholder={a.emailPh} required />
           </div>
           <div className="fg">
-            <label htmlFor="tiktok">TikTok Username</label>
-            <input type="text" id="tiktok" placeholder="@yourusername" required />
+            <label htmlFor="tiktok">{a.tiktok}</label>
+            <input type="text" id="tiktok" placeholder={a.tiktokPh} required />
           </div>
           <div className="fg">
-            <label htmlFor="niche">Content Niche</label>
+            <label htmlFor="niche">{a.niche}</label>
             <select id="niche" required defaultValue="">
-              <option value="" disabled>Select your niche</option>
-              <option>Entertainment &amp; Comedy</option>
-              <option>Music &amp; Performance</option>
-              <option>Gaming</option>
-              <option>Beauty &amp; Fashion</option>
-              <option>Fitness &amp; Wellness</option>
-              <option>Food &amp; Cooking</option>
-              <option>Education &amp; Talk</option>
-              <option>Other</option>
+              <option value="" disabled>{a.nichePh}</option>
+              {a.niches.map(n => <option key={n}>{n}</option>)}
             </select>
           </div>
           <div className="fg">
-            <label htmlFor="hours">Monthly LIVE Hours</label>
+            <label htmlFor="hours">{a.hours}</label>
             <select id="hours" required defaultValue="">
-              <option value="" disabled>Approx. hours / month</option>
-              <option>Less than 10 hours</option>
-              <option>10 – 30 hours</option>
-              <option>30 – 60 hours</option>
-              <option>60+ hours</option>
+              <option value="" disabled>{a.hoursPh}</option>
+              {a.hourOptions.map(h => <option key={h}>{h}</option>)}
             </select>
           </div>
           <div className="fg full">
-            <label htmlFor="why">Why do you want to join LeanOn?</label>
-            <textarea
-              id="why"
-              placeholder="Tell us about your goals and what you're looking for..."
-            />
+            <label htmlFor="why">{a.why}</label>
+            <textarea id="why" placeholder={a.whyPh} />
           </div>
           <div className="fg full">
             <button
@@ -80,7 +69,7 @@ export default function Apply() {
               disabled={submitted}
               style={submitted ? { background: 'var(--cyan)', color: 'var(--black)' } : {}}
             >
-              {submitted ? '✓ Application Received!' : 'Submit Application →'}
+              {submitted ? a.submitted : a.submit}
             </button>
           </div>
         </form>

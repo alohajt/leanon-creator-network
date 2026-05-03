@@ -308,6 +308,41 @@ textarea { resize: vertical; min-height: 110px; }
 .ctc-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 .ctc-val { font-size: 14px; font-weight: 500; margin-top: 3px; }
 
+/* LANG TOGGLE */
+.lang-toggle {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 100px;
+  padding: 7px 14px;
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: .8px;
+  color: var(--white); cursor: pointer;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+  white-space: nowrap;
+}
+.lang-toggle:hover {
+  background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.28);
+  box-shadow: 0 0 16px rgba(0,240,208,.15);
+}
+
+/* CHINESE TEXT OVERRIDES */
+.zh-text {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "WenQuanYi Zen Hei", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  font-size: clamp(42px, 5.5vw, 74px);
+}
+.hero-title.zh-text {
+  font-size: clamp(58px, 8vw, 118px);
+}
+.zh-stat {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 32px !important;
+  font-weight: 800;
+}
+
 /* FOOTER */
 .footer-bar {
   padding: 36px 56px; border-top: 1px solid var(--border);
